@@ -1,0 +1,25 @@
+import pygame
+import time
+
+# Initialize mixer
+pygame.mixer.init()
+
+# Load drum sound (you'll need to have this WAV file in your directory)
+kick = pygame.mixer.Sound("kick.wav")
+snare = pygame.mixer.Sound("snare.wav")
+hihat = pygame.mixer.Sound("hihat.wav")
+
+# Simple rhythm pattern: Kick - HiHat - Snare - HiHat (loop)
+pattern = [kick, hihat, snare, hihat]
+
+# Beats per minute (BPM)
+bpm = 120
+beat_duration = 60 / bpm  # duration of each beat in seconds
+
+print("Playing rhythm...")
+for i in range(8):  # 2 bars of 4/4
+    for sound in pattern:
+        sound.play()
+        time.sleep(beat_duration)
+
+print("Done.")
